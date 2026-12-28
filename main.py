@@ -29,9 +29,18 @@ class Song:
 
 def splitSongList(list):
     firstSplit = [line.strip() for line in list.splitlines() if line.strip()] # if there is a line to split, split it, then add to array
+    
+    final = []
+    for i in firstSplit:
+        name, runtime = i.split(" - ", 1) # get name and runtime, then... 
+        minutes, seconds = runtime.split(":", 1) # split runtime in the same way... 
+        length = int(minutes)*60 + int(seconds) # and turn it into a length in seconds
+        final.append(Song(name.strip(), length))
 
-def main():
-    null
+    return final
+
+def main(songlist):
+    formattedList = splitSongList(songlist)
 
 if __name__ = "__main__":
-    main()
+    main(songlist)
