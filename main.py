@@ -42,5 +42,5 @@ def splitSongList(list):
 def main(songlist):
     formattedList = splitSongList(songlist)
 
-if __name__ = "__main__":
+if __name__ == "__main__":
     main(songlist)
