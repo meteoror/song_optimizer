@@ -62,7 +62,7 @@ class Bucket:
         self.songs.append(song)
 
     def __str__(self):
-        return f"Bucket with length {self.getLength}: {self.songs}"
+        return f"Bucket with length {lengthToRuntime(self.getLength())}: {self.songs}\n"
 
     def __repr__(self):
         return str(self)
