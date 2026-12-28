@@ -1,3 +1,5 @@
+import math
+
 songlist = """Flaurrr - 2:44
 Pole - 2:34
 Murderous - 3:28
@@ -22,10 +24,48 @@ Bitch Ball Out - 2:09
 Freak It - 3:05
 What a Night - 2:33"""
 
+SIDE_LENGTH = 1035
+
+'''
+VALUES FOR PRESSINGS:
+12-inch	/ 33⅓ RPM / 960–1,200 s / 1,320 – 1,500 s
+12-inch	/ 45  RPM /  360–720 s  / 900 s
+10-inch	/ 33⅓ RPM /  540–810 s  / 840 s
+10-inch	/ 45  RPM /  480–600 s  / 600 s
+7-inch	/ 45  RPM /  180–210 s  / 270 – 300 s
+'''
+
+
 class Song:
     def __init__(self, name, length):
         self.name = name
         self.length = length
+
+    def __str__(self):
+        return f"{self.name} - {lengthToRuntime(self.length)}"
+
+    def __repr__(self):
+        return str(self)
+
+class Bucket:
+    def __init__(self, songs):
+        self.songs = songs
+
+    def getLength(self):
+        final = 0
+        for i in self.songs:
+            final += i.length
+
+        return final
+
+    def addSong(self, song):
+        self.songs.append(song)
+
+    def __str__(self):
+        return f"Bucket with length {self.getLength}: {self.songs}"
+
+    def __repr__(self):
+        return str(self)
 
 def runtimeToLength(runtime):
     minutes, seconds = runtime.split(":", 1) # split runtime... 
@@ -49,6 +89,16 @@ def splitSongList(list):
 
     return final
 
+def greedyFill(songs, buckets):
+    final = [Bucket([]) for _ in range(buckets)]
+    sortedSongs = sorted(songs, key=lambda obj: obj.length, reverse=True)
+    for i in sortedSongs:
+        selection = min(final, key=lambda bucket: bucket.getLength())
+        selection.addSong(i)
+
+    return final
+
+
 def main(songlist):
     formattedList = splitSongList(songlist)
 
@@ -56,7 +106,13 @@ def main(songlist):
     for i in formattedList:
         totalLength += i.length
 
-    print(totalLength)
+    sides = math.ceil(totalLength/SIDE_LENGTH)
+    optimalSideLength = totalLength/sides
+
+    greedy = greedyFill(formattedList, sides)
+
+    print(greedy)
+        
 
 if __name__ == "__main__":
     main(songlist)
